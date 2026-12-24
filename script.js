@@ -1,4 +1,3 @@
-t
 function buildProjectCard(project) {
 
   const card = document.createElement("a");
