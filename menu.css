@@ -1,0 +1,56 @@
+#logo { cursor: pointer; position: relative; z-index: 1002; }
+
+.menu-voile {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgb(0 0 0 / .35);
+  opacity: 0; pointer-events: none; transition: opacity .4s;
+}
+.menu-voile.ouvert { opacity: 1; pointer-events: auto; }
+
+/* Le cartouche : il glisse depuis la gauche et ses coins s'assouplissent */
+.menu {
+  position: fixed; z-index: 1001;
+  top: 90px; left: 16px;            /* "top" = place laissée au logo */
+  width: min(340px, calc(100vw - 32px));
+  box-sizing: border-box; padding: 24px 28px;
+  background: #0c0c0c; border-radius: 0 60px 60px 0;
+  transform: translateX(calc(-100% - 32px));
+  visibility: hidden;
+  transition: transform .6s cubic-bezier(.7, 0, .2, 1),
+              border-radius .8s ease, visibility 0s .6s;
+}
+.menu.ouvert {
+  transform: none; visibility: visible; border-radius: 18px;
+  transition: transform .7s cubic-bezier(.2, 1.15, .3, 1),
+              border-radius .8s ease, visibility 0s;
+}
+
+.menu ul { list-style: none; margin: 0; padding: 0; }
+
+/* 10 lignes visibles maximum, ensuite on défile */
+.menu-scroll {
+  max-height: min(calc(10 * 44px), calc(100vh - 220px));
+  overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #444 transparent;
+}
+.menu-scroll.fondu {
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+          mask-image: linear-gradient(#000 70%, transparent);
+}
+
+/* Titres gris, blancs au survol */
+.menu .menu-item {
+  display: block; width: 100%; height: 44px; line-height: 44px;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font-family: inherit; font-size: 1.15rem; text-align: left; text-decoration: none;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  color: #8a8a8a; transition: color .2s;
+}
+.menu .menu-item:hover,
+.menu .menu-item:focus-visible { color: #fff; }
+.menu .menu-retour[hidden] { display: none; }
+.menu .menu-retour { font-size: .9rem; margin-bottom: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu, .menu.ouvert, .menu-voile { transition: none; }
+}

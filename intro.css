@@ -1,0 +1,40 @@
+:root {
+  --intro-police: var(--font-special, monospace);   /* ta police ici */
+}
+
+.intro-active { overflow: hidden; }
+
+#intro {
+  position: fixed; inset: 0; z-index: 5000;
+  display: grid; place-items: center;
+  padding: 24px;
+  background: #000; color: #fff;
+  font-family: var(--intro-police);
+  transition: opacity 1.2s ease;
+}
+#intro.fin { opacity: 0; pointer-events: none; }
+#intro [hidden] { display: none; }
+
+.intro-entrer {
+  background: none; border: 0; color: #fff;
+  font: inherit; font-size: 1rem;
+}
+
+.intro-ligne {
+  width: min(760px, 100%); min-height: 6em;
+  font-size: clamp(0.95rem, 2.4vw, 1.35rem); line-height: 1.8;
+}
+
+.intro-curseur {
+  display: inline-block;
+  width: 0.6em; height: 1.1em;
+  margin-left: 2px; vertical-align: text-bottom;
+  background: #fff;
+  animation: clignote 1s steps(1) infinite;
+}
+@keyframes clignote { 50% { opacity: 0; } }
+
+.intro-chargement { width: min(320px, 80vw); text-align: center; }
+.intro-chargement img { max-width: 100%; max-height: 40vh; margin-bottom: 32px; }
+.intro-barre { height: 12px; padding: 2px; border: 1px solid #fff; }
+.intro-barre span { display: block; width: 0; height: 100%; background: #fff; }

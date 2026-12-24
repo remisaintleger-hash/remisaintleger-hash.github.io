@@ -1,10 +1,10 @@
 :root {
   --bg: #0d0d0e;
   --bg-alt: #151517;
-  --text: #ffffff;
-  --text-dim: #8d8d8d;
-  --accent: #0026ff;
-  --line: #1B323A;
+  --text: #edeae3;
+  --text-dim: #8c877d;
+  --accent: #c1893e;
+  --line: #2a2a2e;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
