@@ -77,7 +77,7 @@ function buildNavPanel() {
 
     const number = String(index + 1).padStart(2, "0");
 
-    link.href = `project-detail.html?slug=${encodeURIComponent(project.slug)}`;
+    link.href = `project.html?slug=${encodeURIComponent(project.slug)}`;
 
     link.innerHTML = `
       <span class="nav-panel__number">${number}</span>

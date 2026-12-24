@@ -1,4 +1,12 @@
 @import url(https://db.onlinewebfonts.com/c/5bb323e95d4ed7f852d770c7666985c9?family=BookmanJFPro+Regular);
+@font-face {
+  font-family: 'Retro Gaming';
+  src: url('assets/Fonts/Retro Gaming.ttf');
+}
+@font-face {
+  font-family: 'AkkuratMono-Regular';
+  src: url('assets/Fonts/AkkuratMono-Regular.ttf');
+}
 
 :root {
   --bg: #000000;

@@ -1,4 +1,4 @@
-
+t
 function buildProjectCard(project) {
 
   const card = document.createElement("a");
@@ -133,7 +133,7 @@ function buildNavPanel() {
       <span class="nav-panel__year">${project.year}</span>
     `;
 
-    link.href = `project-detail.html?slug=${encodeURIComponent(project.slug)}`;
+    link.href = `project.html?slug=${encodeURIComponent(project.slug)}`;
 
     links.appendChild(link);
   });
