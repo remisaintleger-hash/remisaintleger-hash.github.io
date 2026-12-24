@@ -6,13 +6,13 @@ function renderNav() {
   nav.className = "nav";
   nav.innerHTML = `
     <a href="index.html" class="nav__brand">
-      <img src="assets/logo.svg" alt="Logo" class="nav__logo">
-      <span class="nav__name">Prénom Nom</span>
+      <img src="assets/Fonts/NitromeFilms-S4.png" alt="Logo" class="nav__logo">
     </a>
     <nav class="nav__links">
-      <a href="index.html#projets">Projets</a>
-      <a href="about.html">À propos</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html#projets">Films</a>
+      <a href="about.html">Work</a>
+      <a href="about.html">Photography</a>
+      <a href="contact.html">About</a>
     </nav>
   `;
   document.getElementById("nav-placeholder").replaceWith(nav);

@@ -1,13 +1,15 @@
 (() => {
   /* ===== À PERSONNALISER ===== */
   const MUSIQUE = "assets/intro.mp3";
-  const LOGO = "assets/Fonts/NitromeFilms-S4.png";
+  const LOGO = "assets/Fonts/NitromeFilms-TitleWHITE.png";
   const VITESSE = 1;          // 0.7 = plus rapide, 1.5 = plus lent
   const UNE_FOIS = true;      // false = rejouer à chaque chargement (pour tes tests)
   /* Texte : un couple [faute, correction] = faute de frappe retouchée */
   const PHRASE = [
     "Welcome to the ", ["distnat", "distant"],
-    " shores of my mind. Wander freely through the ", ["draem", "dream"],
+    " shores of my mind...",
+    1500,   // pause entre les 2 phrases
+    " Feel free to wander through the ", ["draem", "dream"],
     "like realms that dwell within me."
   ];
   /* =========================== */
@@ -59,47 +61,127 @@
     await taper(juste.slice(commun));
   }
 
-  async function lancer() {
-    bouton.remove();
-    musique.play().catch(() => {});
-    $(".intro-ligne").hidden = false;
-    await attendre(1200);
-    for (const bout of PHRASE) {
-      if (Array.isArray(bout)) await corriger(...bout);
-      else await taper(bout);
+async function lancer() {
+  // 1. Demande le plein écran dès le clic utilisateur
+  try {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {
+        console.warn("Le navigateur n'a pas autorisé le plein écran.");
+      });
     }
-    await attendre(1400);
-
-    /* « Entrée » : changement net, sans transition */
-    $(".intro-ligne").hidden = true;
-    $(".intro-chargement").hidden = false;
-
-    const barre = $(".intro-barre span");
-    let p = 0;
-    while (p < 100) {
-      p = Math.min(100, p + hasard(2, 17));
-      barre.style.width = p + "%";
-      await attendre(Math.random() < 0.2 ? hasard(500, 900) : hasard(80, 260));
-    }
-    /* on attend aussi le site (6 s maximum) */
-    if (document.readyState !== "complete") {
-      await Promise.race([
-        new Promise(ok => addEventListener("load", ok, { once: true })),
-        attendre(6000)
-      ]);
-    }
-    await attendre(400);
-    terminer();
+  } catch (e) {
+    console.warn("Plein écran indisponible :", e);
   }
 
-  function terminer() {
+  // 2. Débloque le moteur audio du portfolio
+  window.unlockPortfolioAudio?.();
+
+  // 3. Lance la musique de l'intro
+  bouton.remove();
+  musique.volume = 1;
+  musique.play().catch(() => {
+    console.warn("La musique de l'intro n'a pas pu démarrer.");
+  });
+
+  // 4. Lance l'animation habituelle
+  $(".intro-ligne").hidden = false;
+  await attendre(1200);
+
+  for (const bout of PHRASE) {
+    if (typeof bout === "number") await attendre(bout);
+    else if (Array.isArray(bout)) await corriger(...bout);
+    else await taper(bout);
+  }
+
+  await attendre(5000);
+
+  $(".intro-ligne").hidden = true;
+  $(".intro-chargement").hidden = false;
+
+  const barre = $(".intro-barre span");
+  let p = 0;
+
+  while (p < 100) {
+    p = Math.min(100, p + hasard(2, 17));
+    barre.style.width = p + "%";
+    await attendre(
+      Math.random() < 0.2
+        ? hasard(500, 900)
+        : hasard(80, 260)
+    );
+  }
+
+  if (document.readyState !== "complete") {
+    await Promise.race([
+      new Promise(ok => addEventListener("load", ok, { once: true })),
+      attendre(6000)
+    ]);
+  }
+
+  await attendre(400);
+  terminer();
+}
+
+const VIDEO_LOGO = "";   // ex. "assets/logo-anim.mp4" quand tu l'auras
+
+  function couperMusique(duree) {
+    return new Promise(ok => {
+      const depart = musique.volume;
+      let pas = 0;
+      const t = setInterval(() => {
+        pas++;
+        musique.volume = Math.max(0, depart * (1 - pas / 30));
+        if (pas >= 30) { clearInterval(t); musique.pause(); ok(); }
+      }, duree / 30);
+    });
+  }
+
+  function jouerLogo() {
+    return new Promise(ok => {
+      const video = document.createElement("video");
+      video.src = VIDEO_LOGO;
+      video.muted = true;
+      video.playsInline = true;
+      video.style.cssText = "max-width:100%;max-height:60vh";
+      video.onended = video.onerror = ok;
+      $(".intro-chargement").replaceChildren(video);
+      video.play().catch(ok);
+    });
+  }
+
+  function cacherNav() {
+    const racine = document.documentElement;
+    racine.classList.add("nav-cachee");
+    let depart;
+    const montrer = e => {
+      if (e.type === "pointermove") {
+        depart ??= [e.clientX, e.clientY];
+        if (Math.hypot(e.clientX - depart[0], e.clientY - depart[1]) < 8) return;
+      }
+      racine.classList.remove("nav-cachee");
+      ["pointermove", "touchstart", "keydown", "wheel"]
+        .forEach(n => removeEventListener(n, montrer));
+    };
+    ["pointermove", "touchstart", "keydown", "wheel"]
+      .forEach(n => addEventListener(n, montrer));
+  }
+
+  async function terminer() {
     try { sessionStorage.setItem("introVue", "1"); } catch (e) {}
-    intro.classList.add("fin");
+
+    await couperMusique(2500);
+    await attendre(2000);                 // le silence
+
+    if (VIDEO_LOGO) await jouerLogo();
+
+    const bloc = $(".intro-chargement");  // le logo disparaît
+    bloc.style.transition = "opacity .8s";
+    bloc.style.opacity = 0;
+    await attendre(1800);                 // écran noir
+
+    cacherNav();
+    intro.classList.add("fin");           // fondu vers le site
     document.documentElement.classList.remove("intro-active");
-    const fondu = setInterval(() => {
-      musique.volume = Math.max(0, musique.volume - 0.05);
-      if (musique.volume === 0) { musique.pause(); clearInterval(fondu); }
-    }, 60);
     setTimeout(() => intro.remove(), 1300);
   }
 

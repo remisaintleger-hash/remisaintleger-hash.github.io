@@ -1,26 +1,27 @@
 /* ===== À PERSONNALISER : tes rubriques, projets et liens ===== */
+const liste_de = categorie => PROJECTS
+  .filter(p => (p.category || "movies") === categorie)
+  .map(p => ({
+    titre: p.title,
+    lien: `project.html?slug=${encodeURIComponent(p.slug)}`
+  }));
+
 const RUBRIQUES = [
-  { titre: "Movies", projets: [
-    { titre: "Projet film 1", lien: "movies/projet-1.html" },
-    { titre: "Projet film 2", lien: "movies/projet-2.html" },
-  ]},
-  { titre: "Work", projets: [
-    { titre: "Projet work 1", lien: "work/projet-1.html" },
-  ]},
-  { titre: "Photography/stills", projets: [
-    { titre: "Série 1", lien: "photo/serie-1.html" },
-  ]},
+  { titre: "Movies", projets: liste_de("movies") },
+  { titre: "Work", projets: liste_de("work") },
+  { titre: "Photography & stills", projets: liste_de("photography") },
   { titre: "Contact", lien: "contact.html" },
 ];
+
 /* Sélecteur de ton logo cliquable */
-const LOGO = "#logo";
+const LOGO = ".nav__brand";
 /* Si tes pages sont dans des sous-dossiers, mets "/" (site en ligne) */
 const RACINE = "";
 /* ============================================================ */
 
-document.addEventListener("DOMContentLoaded", () => {
+function initialiserMenu() {
   const logo = document.querySelector(LOGO);
-  if (!logo) return console.warn("Menu : logo introuvable (" + LOGO + ")");
+  if (!logo) return false;
 
   document.body.insertAdjacentHTML("beforeend", `
     <div class="menu-voile"></div>
@@ -35,14 +36,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const zone = menu.querySelector(".menu-scroll");
   const liste = zone.querySelector("ul");
   const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SIGNES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@<>/\\_*";
+  const SIGNES = "abcdefghijklmnopqrstuvwxyz&é\"'(-è_çà)=+<>,;:!ù*$^°¨£%µ§/.ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@<>/\\_*";
 
   /* Effet « code hacké » : les lettres se fixent de gauche à droite */
   function brouiller(el, texte, delai = 0) {
     cancelAnimationFrame(el.anim);
     if (calme) { el.textContent = texte; return; }
     const debut = performance.now() + delai;
-    const duree = 350 + texte.length * 25;
+    const duree = 400 + texte.length * 25;
     (function image(t) {
       const p = Math.min(Math.max((t - debut) / duree, 0), 1);
       const fixes = Math.floor(p * texte.length);
@@ -107,5 +108,22 @@ document.addEventListener("DOMContentLoaded", () => {
       basculer(false);
       logo.focus();
     }
+  });
+  
+  return true;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (initialiserMenu()) return;
+
+  const observer = new MutationObserver(() => {
+    if (initialiserMenu()) {
+      observer.disconnect();
+    }
+  });
+
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true
   });
 });

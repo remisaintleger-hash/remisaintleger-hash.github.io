@@ -1,34 +1,75 @@
+
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prénom Nom — Réalisateur / Chef Opérateur</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Rémi Saint Léger - Portfolio</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="intro.css">
+
+  <!-- JAVASCRIPT : ORDRE DE CHARGEMENT -->
+
+  <!-- 1. DONNÉES DES PROJETS -->
+  <script src="projects-data.js" defer></script>
+
+  <!-- 2. MENU -->
+  <script src="menu.js" defer></script>
+
+  <!-- 3. MOTEUR AUDIO -->
+  <script src="audio.js" defer></script>
+
+  <!-- 4. COMPOSANTS -->
+  <script src="components.js" defer></script>
+
+  <!-- 5. SCRIPT PRINCIPAL -->
+  <script src="script.js" defer></script>
+
+  <!-- 6. INTRODUCTION -->
+  <script src="intro.js" defer></script>
+
 </head>
+
 <body>
 
+  <!-- INTRO -->
+  <div id="intro"></div>
+
+  <!-- NAVIGATION -->
   <div id="nav-placeholder"></div>
 
-  <section class="intro">
-    <p class="intro__label">Réalisateur — Chef opérateur</p>
-    <h1 class="intro__title">Prénom Nom</h1>
-  </section>
-
+  <!-- PORTFOLIO -->
   <section id="projets" class="grid-wrapper">
     <div id="projects-grid" class="grid"></div>
   </section>
 
+  <!-- FOOTER -->
   <footer class="contact">
     <h2>Contact</h2>
-    <a class="contact__link" href="mailto:toi@example.com">toi@example.com</a>
+
+    <a
+      class="contact__link"
+      href="mailto:remi.saintleger@gmail.com">
+      remi.saintleger@gmail.com
+    </a>
   </footer>
 
-  <script src="projects-data.js"></script>
-  <script src="components.js"></script>
-  <script src="script.js"></script>
+  <!-- RESTAURATION DU SCROLL -->
+  <script>
+    history.scrollRestoration = "manual";
+
+    window.addEventListener("pageshow", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "instant"
+      });
+    });
+  </script>
+
 </body>
 </html>

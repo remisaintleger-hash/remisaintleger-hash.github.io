@@ -1,5 +1,5 @@
 :root {
-  --intro-police: var(--font-special, monospace);   /* ta police ici */
+  --intro-police: var(--font-subtitle), monospace;   /* ta police ici */
 }
 
 .intro-active { overflow: hidden; }
@@ -21,8 +21,8 @@
 }
 
 .intro-ligne {
-  width: min(760px, 100%); min-height: 6em;
-  font-size: clamp(0.95rem, 2.4vw, 1.35rem); line-height: 1.8;
+  width: min(750px, 100%); min-height: 6em;
+  font-size: clamp(0.95rem, 2.4vw, 0.85rem); line-height: 1.8;
 }
 
 .intro-curseur {

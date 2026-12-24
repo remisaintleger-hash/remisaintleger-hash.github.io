@@ -1,5 +1,38 @@
 #logo { cursor: pointer; position: relative; z-index: 1002; }
 
+/* ---------- SYSTÈME DE TEXTES ---------- */
+.text-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.text-special {
+  font-family: var(--font-special);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.text-subtitle {
+  font-family: var(--font-subtitle);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.text-description {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+/* ---------- MENU ---------- */
+
 .menu-voile {
   position: fixed; inset: 0; z-index: 1000;
   background: rgb(0 0 0 / .35);
@@ -10,17 +43,16 @@
 /* Le cartouche : il glisse depuis la gauche et ses coins s'assouplissent */
 .menu {
   position: fixed; z-index: 1001;
-  top: 90px; left: 16px;            /* "top" = place laissée au logo */
+  top: 70px; left: 4px;            /* "top" = place laissée au logo */
   width: min(340px, calc(100vw - 32px));
   box-sizing: border-box; padding: 24px 28px;
-  background: #0c0c0c; border-radius: 0 60px 60px 0;
   transform: translateX(calc(-100% - 32px));
   visibility: hidden;
   transition: transform .6s cubic-bezier(.7, 0, .2, 1),
               border-radius .8s ease, visibility 0s .6s;
 }
 .menu.ouvert {
-  transform: none; visibility: visible; border-radius: 18px;
+  transform: none; visibility: visible; border-radius: 0px;
   transition: transform .7s cubic-bezier(.2, 1.15, .3, 1),
               border-radius .8s ease, visibility 0s;
 }
@@ -31,7 +63,6 @@
 .menu-scroll {
   max-height: min(calc(10 * 44px), calc(100vh - 220px));
   overflow-y: auto; overscroll-behavior: contain;
-  scrollbar-width: thin; scrollbar-color: #444 transparent;
 }
 .menu-scroll.fondu {
   -webkit-mask-image: linear-gradient(#000 70%, transparent);
@@ -40,9 +71,14 @@
 
 /* Titres gris, blancs au survol */
 .menu .menu-item {
-  display: block; width: 100%; height: 44px; line-height: 44px;
+  display: block; width: 100%; height: 30px; line-height: 30px;
   padding: 0; border: 0; background: none; cursor: pointer;
-  font-family: inherit; font-size: 1.15rem; text-align: left; text-decoration: none;
+  font-family: var(--font-subtitle);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.9rem;
+  font-weight: 500;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   color: #8a8a8a; transition: color .2s;
 }
@@ -53,4 +89,45 @@
 
 @media (prefers-reduced-motion: reduce) {
   .menu, .menu.ouvert, .menu-voile { transition: none; }
+}
+
+/* Effet tableau : lignes horizontales uniquement */
+.menu ul {
+  border: 0;
+  border-top: 1px solid #8a8a8a;
+}
+
+.menu li {
+  border: 0;
+  border-bottom: 1px solid #8a8a8a;
+}
+
+.menu li .menu-item {
+  border: 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.menu a.menu-item,
+.menu a.menu-item:hover,
+.menu a.menu-item:visited {
+  text-decoration: none !important;
+  color: #8a8a8a;
+}
+
+.menu a.menu-item:hover,
+.menu a.menu-item:focus-visible {
+  color: #fff;
+}
+
+.nav { z-index: 1002; }
+
+.nav__brand { position: relative; }
+
+.logo-video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 50px;
+  pointer-events: none;
 }
